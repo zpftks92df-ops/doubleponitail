@@ -1,81 +1,9 @@
-<!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="access.css">
-<script src="access.js" defer></script>
-<title>Chat · 二次元</title>
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{max-width:700px;margin:50px auto;display:grid;grid-template-columns:170px 1fr;gap:20px;color:#252438}
-h1{font-size:22px;margin:15px 10px 20px}
-nav a{display:block;padding:6px 12px;color:#6c68e4;text-decoration:none}
-nav a:hover{color:#e95656;text-decoration:underline}
-[aria-current]{font-weight:bold}
-main{margin-top:42px;min-width:0;display:flex;flex-direction:column;height:clamp(450px,76dvh,840px);font:14px/1.7 system-ui,sans-serif}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{border-bottom:1px solid #bbb;padding-bottom:9px}
-h2{font: bold 16px serif;margin:0}
-button{font:inherit;cursor:pointer;background:none;border:0;color:#5750bd;padding:4px 8px}
-button:disabled{opacity:.5;cursor:default}
-#log{overflow:auto;flex:1;padding:12px 0}
-#intro{text-align:center;margin:10% auto 0;color:#706e84}
-h3{font-size:23px;color:#393655;margin:6px}
-article{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
-.user{width:fit-content;max-width:88%;margin-left:auto;background:#efefff;border-radius:14px 14px 2px 14px;padding:8px 14px}
-.assistant:before{content:"DeepSeek";display:block;font-size:12px;color:#645cd2;font-weight:bold}
-form{border:1px solid #d8d6e8;border-radius:16px;padding:12px;box-shadow:0 4px 16px #37348009}
-form:focus-within{border-color:#8982ea}
-input,textarea{display:block;width:100%;border:0;outline:none;font:inherit;background:white;padding:5px}
-input{border-bottom:1px solid #eee}
-textarea{resize:vertical;min-height:66px}
-small{color:#757384}
-#send{background:#625ad2;color:white;border-radius:18px;padding:5px 18px}
-#status{color:#aa3535;margin:5px 0}
-@media(max-width:735px){
-body{display:block;margin:14px}
-h1{margin:0 0 5px;font-size:18px}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap}
-nav a{padding:4px 0;font-size:14px}
-main{margin-top:16px;height:calc(100dvh - 115px);min-height:390px}
-input,textarea{font-size:16px}
-}
-#settings{padding:9px 0;font-size:13px}
-#settings summary{cursor:pointer;color:#5750bd}
-#settings input{font-size:16px;border:1px solid #d7d5ea;border-radius:7px;padding:7px}
-#settings small{display:block;margin:5px 0}
-#options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#options input{display:inline;width:auto}
-#options select{font:inherit;color:#494278;border:1px solid #dad7ef;border-radius:6px;padding:4px}
-#send{white-space:nowrap}
-</style>
-<aside><h1>二次元</h1>
-<nav><a href="index.html">Top</a><a href="profile.html">Profile</a><a href="work.html">Work</a><a href="event.html">Event</a><a href="contact.html">Contact</a><a href="chat.html" aria-current="page">Chat</a></nav>
-</aside>
-<main id="chat-main" hidden>
-<header><h2>Chat</h2><button id="reset">＋ 新对话</button></header>
-<details open id="settings">
-<summary>DeepSeek API 设置</summary>
-<small>使用自己的 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">API Key</a>，费用由你的 DeepSeek 账户承担。密钥仅在本页使用，直接发送给 DeepSeek。</small>
-<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="输入 DeepSeek API Key" aria-label="DeepSeek API Key">
-<div id="options"><select id="model" aria-label="模型"><option value="deepseek-flash">DeepSeek Flash</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option></select>
-<label><input type="checkbox" id="thinking"> 深度思考</label><button id="clear-key">清除密钥</button></div>
-</details>
-<div id="log" role="log">
-<div id="intro">
-<svg width="68" height="56" viewBox="0 0 68 56" fill="none" stroke="#655dd6" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-<path fill="#efeeff" d="M5 18Q18 7 33 17Q48 7 61 18V47Q47 38 33 48Q19 38 5 47Z"/>
-<path d="M33 17V48M12 24Q19 20 26 24M12 31Q19 27 26 31"/>
-<path fill="white" d="M51 2Q52 14 64 15Q52 16 51 28Q50 16 38 15Q50 14 51 2Z"/></svg>
-<h3>和 DeepSeek 聊聊</h3>
-今天想聊些什么？
-</div></div>
-<div id="status" role="status"></div>
-<form>
-<textarea id="prompt" placeholder="想聊些什么？" aria-label="消息" maxlength="2000" required></textarea>
-<footer><small>消息将发送给 DeepSeek，请勿输入隐私信息。</small><button id="send">发送</button></footer>
-</form>
-</main>
-<script src="chat.js" defer></script>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>DeepSeek Chat · 二次元</title><meta content="0.1.4" name="application-version"><script defer src="static/js/main.bbc94c7a.js"></script><link href="static/css/main.d8e7f115.css" rel="stylesheet"></head><body><dialog id="access" aria-labelledby="access-title">
+    <form>
+      <strong id="access-title">进入 Chat</strong>
+      <p>请输入访问码，并使用受邀时指定的网络。</p>
+      <input aria-label="访问码" type="password" placeholder="访问码" autocomplete="off" maxlength="128" required autofocus>
+      <div role="alert"></div>
+      <div style="text-align:right"><button type="button">取消</button><button type="submit">验证并进入</button></div>
+    </form></dialog>
+    <div id="root"></div></body></html>

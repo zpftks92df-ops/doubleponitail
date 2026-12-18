@@ -1,0 +1,10 @@
+#access{width:min(365px,90vw);padding:0;border:none;border-radius:16px;color:#252438;font:14px/1.6 system-ui,sans-serif;box-shadow:0 14px 60px #25243830}
+#access::backdrop{background:#24233d55}
+#access form{padding:24px;border:0;margin:0}
+#access strong{font-size:19px}
+#access p{color:#68657d;margin:6px 0 16px}
+#access input{box-sizing:border-box;width:100%;font-size:16px;border:1px solid #d7d5ea;padding:10px;border-radius:8px}
+#access input:focus{outline:2px solid #7770da}
+#access [role=alert]{min-height:24px;color:#ab3030;margin:6px 0}
+#access button{font:inherit;border:0;border-radius:20px;padding:7px 16px;background:white;color:#5750bd;cursor:pointer}
+#access button[type=submit]{background:#625ad2;color:white}

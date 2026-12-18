@@ -41,12 +41,27 @@ nav a{padding:4px 0;font-size:14px}
 main{margin-top:16px;height:calc(100dvh - 115px);min-height:390px}
 input,textarea{font-size:16px}
 }
+#settings{padding:9px 0;font-size:13px}
+#settings summary{cursor:pointer;color:#5750bd}
+#settings input{font-size:16px;border:1px solid #d7d5ea;border-radius:7px;padding:7px}
+#settings small{display:block;margin:5px 0}
+#options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#options input{display:inline;width:auto}
+#options select{font:inherit;color:#494278;border:1px solid #dad7ef;border-radius:6px;padding:4px}
+#send{white-space:nowrap}
 </style>
 <aside><h1>二次元</h1>
 <nav><a href="index.html">Top</a><a href="profile.html">Profile</a><a href="work.html">Work</a><a href="event.html">Event</a><a href="contact.html">Contact</a><a href="chat.html" aria-current="page">Chat</a></nav>
 </aside>
 <main id="chat-main" hidden>
 <header><h2>Chat</h2><button id="reset">＋ 新对话</button></header>
+<details open id="settings">
+<summary>DeepSeek API 设置</summary>
+<small>使用自己的 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">API Key</a>，费用由你的 DeepSeek 账户承担。密钥仅在本页使用，直接发送给 DeepSeek。</small>
+<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="输入 DeepSeek API Key" aria-label="DeepSeek API Key">
+<div id="options"><select id="model" aria-label="模型"><option value="deepseek-flash">DeepSeek Flash</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option></select>
+<label><input type="checkbox" id="thinking"> 深度思考</label><button id="clear-key">清除密钥</button></div>
+</details>
 <div id="log" role="log">
 <div id="intro">
 <svg width="68" height="56" viewBox="0 0 68 56" fill="none" stroke="#655dd6" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">

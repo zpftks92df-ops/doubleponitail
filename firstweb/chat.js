@@ -4,6 +4,14 @@ const form = $("#chat-main form"), input = $("#prompt");
 const log = $("#log"), statusLine = $("#status"), send = $("#send");
 const historyPairs = [];
 let controller;
+const keyField = $("#api-key"), settings = $("#settings");
+function clearKey() {
+  controller?.abort();
+  keyField.value = "";
+  settings.open = true;
+}
+$("#clear-key").onclick = () => { clearKey(); keyField.focus(); };
+window.addEventListener("pagehide", clearKey);
 
 function bubble(role, text) {
   const item = document.createElement("article");
@@ -61,8 +69,10 @@ form.onsubmit = async event => {
   if (controller) return controller.abort();
   const question = input.value.trim();
   if (!question || !accessCode) return;
-  if (!endpoint) {
-    statusLine.textContent = "对话服务尚未上线。";
+  if (!keyField.value.trim()) {
+    settings.open = true;
+    keyField.focus();
+    statusLine.textContent = "请先输入自己的 DeepSeek API Key。";
     return;
   }
   controller = new AbortController();
@@ -74,14 +84,21 @@ form.onsubmit = async event => {
   input.value = "";
   send.textContent = "停止";
   try {
-    const response = await fetch(endpoint, {
+    await verifyAccess(accessCode, controller.signal);
+    settings.open = false;
+    const response = await fetch("https://api.deepseek.com/chat/completions", {
+      credentials: "omit", referrerPolicy: "no-referrer",
       method: "POST", redirect: "error", signal: controller.signal,
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessCode },
-      body: JSON.stringify({ messages: context(question) })
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + keyField.value.trim() },
+      body: JSON.stringify({ messages: context(question), model: $("#model").value,
+        stream: true, thinking: { type: $("#thinking").checked ? "enabled" : "disabled" } })
     });
     if (!response.ok) {
-      if (response.status === 403) accessCode = "";
-      throw Error((await response.json()).message || "请求失败。");
+      settings.open = true;
+      if (response.status === 401) keyField.value = "";
+      throw Error(({401:"API Key 无效，请重新输入。",402:"DeepSeek 账户余额不足。",
+        403:"DeepSeek 拒绝了此请求。",429:"DeepSeek 请求繁忙，请稍后重试。"
+      })[response.status] || "DeepSeek 请求失败，请稍后重试。");
     }
     const answer = await readStream(response, reply);
     historyPairs.push([{ role: "user", content: question }, { role: "assistant", content: answer }]);
@@ -102,6 +119,7 @@ form.onsubmit = async event => {
     if (accessCode) input.focus();
     else {
       $("#reset").click();
+      clearKey();
       chatMain.hidden = true;
       requestAccess("授权已失效，请重新验证。");
     }

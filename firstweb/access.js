@@ -1,7 +1,7 @@
 "use strict";
 // Set this to the deployed Worker URL ending in /chat.
 const endpoint = ["localhost", "127.0.0.1"].includes(location.hostname)
-  ? "http://127.0.0.1:8787/chat" : "";
+  ? "http://127.0.0.1:8787/chat" : "https://doubleponitail-chat.doubleponitail.workers.dev/chat";
 const transferKey = "firstweb.chat.pending";
 const chatMain = document.querySelector("#chat-main");
 let accessCode = "";
@@ -12,6 +12,7 @@ async function verifyAccess(code, signal) {
     method: "POST", redirect: "error", signal,
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + code }
   });
+  if (response.status === 403) accessCode = "";
   if (response.status !== 204) throw Error(response.status === 403
     ? "访问码或当前公网 IP 未获授权。" : "暂时无法验证，请稍后再试。");
 }
@@ -19,7 +20,7 @@ async function verifyAccess(code, signal) {
 function unlock(code) {
   accessCode = code;
   chatMain.hidden = false;
-  document.querySelector("#prompt").focus();
+  document.querySelector("#api-key").focus();
 }
 
 function requestAccess(message = "") {
@@ -60,7 +61,7 @@ function requestAccess(message = "") {
       if (chatMain) {
         unlock(code);
         dialog.close();
-        document.querySelector("#prompt").focus();
+        document.querySelector("#api-key").focus();
       } else {
         sessionStorage.setItem(transferKey, code);
         location.assign("chat.html");

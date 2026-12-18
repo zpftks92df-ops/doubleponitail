@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>二次元的个人网站</title>
+  <style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background-color: #ffff;
+    }
+    .container {
+        display: flex;
+        width: 700px;
+        margin-top: 50px;
+        gap: 20px
+    }
+    .flex {
+        display: flex;
+    }
+    .side {
+        flex: 1;
+    }
+    .main {
+        flex: 3;
+        margin-top: 42px;
+        gap: 1px;
+    }
+    .main h2{
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 0;
+        padding-block-end: 9px;
+        border-bottom: 1px solid #a2a1a195;
+        width: 400px;
+        margin-bottom: 2px;
+    }
+    .main h2:not(:first-child) {
+        margin-top: 42px;
+    }
+    .main h3{
+        font-size: 16px;
+        font-weight: normal;
+        margin-top: 0;
+    }
+    .main p {
+        font-size: 12px;
+        margin-top: 0;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+    .main img {
+        display: block;
+        width: 500px;
+        height: auto;
+        margin: 2px 0;
+    }
+    .column {
+        flex-direction: column;
+    }
+    .side h1{
+        font-size: 22px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        padding-left: 10px;
+    }
+    nav ul{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    nav ul li a{
+        display: block;
+        padding: 6px 12px;
+        text-decoration: none;
+        color: #6c68e4;
+    }
+    nav ul li a:hover{
+        color: #e95656;
+        text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="side flex column"  >
+        <h1>二次元</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Top</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="event.html">Event</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="chat.html">Chat</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main flex column">
+        <h2>Wrok</h2>
+            <p>我会在需要时增加这一板块内容</p>
+        
+    </div>
+
+  </div>
+</body>
+
+</html>
